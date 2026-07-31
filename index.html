@@ -1,1 +1,105 @@
 index.html
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Love Letter</title>
+
+<style>
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#ff5f8f,#ff9fb2);
+font-family:sans-serif;
+overflow:hidden;
+}
+
+.card{
+background:#fff;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+button{
+padding:12px 24px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff2d55;
+color:white;
+}
+
+#no{
+background:#666;
+color:white;
+position:relative;
+}
+
+#msg{
+margin-top:20px;
+font-size:22px;
+color:#ff2d55;
+font-weight:bold;
+}
+
+.heart{
+position:absolute;
+font-size:28px;
+animation:fly 4s linear forwards;
+}
+
+@keyframes fly{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-600px);opacity:0;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+<h1>💖 ئەمنت خۆش ئەوێ؟ 💖</h1>
+
+<button id="yes" onclick="yes()">بەڵێ ❤️</button>
+<button id="no" onmouseover="move()">نەخێر 💔</button>
+
+<div id="msg"></div>
+</div>
+
+<script>
+function yes(){
+document.getElementById("msg").innerHTML="🥰 منیش زۆر خۆشم ئەوێیت ❤️";
+
+for(let i=0;i<40;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.top="100vh";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),4000);
+}
+}
+
+function move(){
+let b=document.getElementById("no");
+b.style.position="absolute";
+b.style.left=Math.random()*80+"%";
+b.style.top=Math.random()*80+"%";
+}
+</script>
+
+</body>
+  </html>
+  
